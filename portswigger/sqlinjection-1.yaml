@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: Filter API
+  version: "1.0.0"
+
+servers:
+  - url: https://0ae5005904332c6680d9d5f400ad0033.web-security-academy.net
+
+paths:
+  /filter:
+    get:
+      summary: Filter products by category
+      parameters:
+        - in: query
+          name: category
+          required: true
+          schema:
+            type: string
+          example: Accessories
+      responses:
+        '200':
+          description: OK
+          content:
+            text/html:
+              schema:
+                type: string
