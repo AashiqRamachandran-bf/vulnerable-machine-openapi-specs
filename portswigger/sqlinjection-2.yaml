@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Stock API
+  version: "1.0.0"
+
+servers:
+  - url: https://0ad8001d0387f328838a0ae80076007b.web-security-academy.net
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: session
+
+paths:
+  /product/stock:
+    post:
+      summary: Check stock
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              type: object
+              xml:
+                name: stockCheck
+              properties:
+                productId:
+                  type: integer
+                storeId:
+                  type: integer
+            example: |
+              <?xml version="1.0" encoding="UTF-8"?>
+              <stockCheck>
+                <productId>1</productId>
+                <storeId>2</storeId>
+              </stockCheck>
+      responses:
+        '200':
+          description: OK
+          content:
+            application/xml:
+              schema:
+                type: string
